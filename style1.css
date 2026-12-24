@@ -1,0 +1,262 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(
+        135deg,
+        #fffafa,
+        #ffe4ec,
+        #fff0f5
+    );
+    color: #a83d65;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .5;
+    animation: glowMove 8s infinite alternate;
+}
+
+.glow1 {
+    background: #ff9fbe;
+    top: 5%;
+    left: -100px;
+}
+
+.glow2 {
+    background: #ffc1d6;
+    bottom: 5%;
+    right: -100px;
+}
+
+@keyframes glowMove {
+    from { transform: translate(0, 0); }
+    to { transform: translate(80px, 60px); }
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.top-text {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    color: #c45b80;
+}
+
+.heart-animation {
+    margin: 20px auto;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart {
+    font-size: 65px;
+    color: #ff5687;
+    text-shadow: 0 0 20px #ff8bab;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 52px);
+    line-height: 1.25;
+    color: #b53f6a;
+    margin-bottom: 20px;
+    animation: fadeUp 1.5s ease;
+}
+
+.subtitle {
+    max-width: 500px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+    color: #8d5268;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tulip tree */
+
+.flower-tree {
+    position: relative;
+    width: 260px;
+    height: 220px;
+    margin: 35px auto 25px;
+}
+
+.flower {
+    position: absolute;
+    font-size: 23px;
+    animation: flowerFloat 3s infinite ease-in-out;
+    filter: drop-shadow(0 3px 4px #e99bb4);
+}
+
+@keyframes flowerFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+.count-heading {
+    font-size: 25px;
+    margin: 20px 0;
+    color: #b33f69;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.time-box {
+    width: 105px;
+    padding: 18px 10px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid #ffc1d5;
+    box-shadow: 0 5px 20px #e9a6bc55;
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+.time-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #e68ba955;
+}
+
+.time-box span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #d64f80;
+}
+
+.time-box small {
+    font-size: 13px;
+    color: #9c6479;
+}
+
+.date {
+    margin: 25px 0;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.message {
+    margin: 30px auto;
+    max-width: 500px;
+    padding: 22px;
+    background: #ffffff99;
+    border-radius: 20px;
+    line-height: 1.8;
+    font-style: italic;
+    box-shadow: 0 5px 20px #edb3c455;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ec6994, #f49ab7);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #d96c9566;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.surprise {
+    display: none;
+    margin: 25px auto;
+    padding: 25px;
+    max-width: 500px;
+    border-radius: 20px;
+    background: #fff;
+    line-height: 1.8;
+    animation: fadeUp 1s ease;
+}
+
+.surprise.show {
+    display: block;
+}
+
+.surprise h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    margin-top: 45px;
+    font-size: 13px;
+    color: #b56b83;
+}
+
+/* Falling flower petals */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 450px) {
+    .time-box {
+        width: 42%;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+}
